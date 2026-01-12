@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Объекттер - Толук Түшүндүрмө</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        section {
+            margin-bottom: 40px;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+        }
+
+        h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+
+        h3 {
+            color: #764ba2;
+            font-size: 1.5em;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        .definition {
+            background: #e7f3ff;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #2196F3;
+        }
+
+        .definition strong {
+            color: #2196F3;
+            font-size: 1.1em;
+        }
+
+        code {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+            line-height: 1.5;
+        }
+
+        pre code {
+            background: none;
+            padding: 0;
+            color: inherit;
+        }
+
+        .example {
+            background: #fff3cd;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #ffc107;
+        }
+
+        .example-title {
+            color: #856404;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .cheat-sheet {
+            background: #d4edda;
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+
+        .cheat-sheet h2 {
+            color: #155724;
+            border-bottom-color: #155724;
+        }
+
+        .cheat-item {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 3px solid #28a745;
+        }
+
+        .cheat-item strong {
+            color: #28a745;
+        }
+
+        ul, ol {
+            margin-left: 30px;
+            margin-top: 10px;
+        }
+
+        li {
+            margin: 8px 0;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+
+        .output {
+            background: #e9ecef;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+            font-family: monospace;
+        }
+
+        .interactive {
+            background: #f0f0f0;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            margin: 5px;
+        }
+
+        button:hover {
+            background: #5568d3;
+        }
+
+        .tip {
+            background: #d1ecf1;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #17a2b8;
+        }
+
+        .tip strong {
+            color: #17a2b8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 JavaScript Объекттер</h1>
+            <p>Баштапкы деңгээл үчүн толук түшүндүрмө жана шпаргалка</p>
+        </header>
+
+        <div class="content">
+            <!-- Аныктама -->
+            <section>
+                <h2>🎯 Объект деген эмне?</h2>
+                
+                <div class="definition">
+                    <strong>Объект (Object)</strong> - бул JavaScript'теги маанилерди жана функцияларды бирге топтоп сактаган маалымат структурасы. 
+                    Объекттер <span class="highlight">ключ-маани</span> жуптарынан турат, мында ар бир ключ (аталыш) бир мааниге байланышкан.
+                </div>
+
+                <p>Объекттер чыныгы дүйнөдөгү нерселерди элестетүү үчүн колдонулат. Мисалы:</p>
+                <ul>
+                    <li>👤 <strong>Киши</strong>: аты, фамилиясы, жашы, адреси</li>
+                    <li>🚗 <strong>Машина</strong>: маркасы, түсү, жылы, баасы</li>
+                    <li>📱 <strong>Телефон</strong>: модель, экран, батарея</li>
+                </ul>
+            </section>
+
+            <!-- Объект түзүү -->
+            <section>
+                <h2>🔨 Объектти кантип түзүү керек?</h2>
+
+                <h3>1. Object Literal (Жөнөкөй ыкма)</h3>
+                <div class="example">
+                    <div class="example-title">Мисал:</div>
+                    <pre><code>// Бош объект
+let person = {};
+
+// Маанилер менен объект
+let person = {
+    name: "Айбек",
+    age: 25,
+    city: "Бишкек"
+};</code></pre>
+                </div>
+
+                <h3>2. new Object() конструктору</h3>
+                <div class="example">
+                    <div class="example-title">Мисал:</div>
+                    <pre><code>let person = new Object();
+person.name = "Айбек";
+person.age = 25;
+person.city = "Бишкек";</code></pre>
+                </div>
+
+                <h3>3. Object.create()</h3>
+                <div class="example">
+                    <div class="example-title">Мисал:</div>
+                    <pre><code>let person = Object.create(null);
+person.name = "Айбек";
+person.age = 25;</code></pre>
+                </div>
+
+                <div class="tip">
+                    <strong>💡 Кеңеш:</strong> Эң кеңири колдонулган ыкма - бул <code>{}</code> (object literal) ыкмасы, анткени ал эң жөнөкөй жана окууга оңой.
+                </div>
+            </section>
+
+            <!-- Касиеттерге жетүү -->
+            <section>
+                <h2>🔑 Касиеттерге жетүү</h2>
+
+                <h3>1. Dot Notation (Нүктө менен)</h3>
+                <div class="example">
+                    <div class="example-title">Мисал:</div>
+                    <pre><code>let person = {
+    name: "Айбек",
+    age: 25
+};
+
+console.log(person.name);  // "Айбек"
+console.log(person.age);   // 25</code></pre>
+                </div>
+
+                <h3>2. Bracket Notation (Квадраттык кашаа менен)</h3>
+                <div class="example">
+                    <div class="example-title">Мисал:</div>
+                    <pre><code>let person = {
+    name: "Айбек",
+    age: 25
+};
+
+console.log(person["name"]);  // "Айбек"
+console.log(person["age"]);   // 25
+
+// Өзгөрмө менен колдонуу
+let key = "name";
+console.log(person[key]);     // "Айбек"</code></pre>
+                </div>
+
+                <div class="tip">
+                    <strong>💡 Кеңеш:</strong> Квадраттык кашааны колдонуу зарыл болгон учурлар:
+                    <ul>
+                        <li>Касиеттин аталышы боштук менен (мисалы: <code>"first name"</code>)</li>
+                        <li>Касиеттин аталышы өзгөрмөдө сакталганда</li>
+                        <li>Касиеттин аталышы сан менен башталганда</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Касиеттерди өзгөртүү жана кошуу -->
+            <section>
+                <h2>✏️ Касиеттерди өзгөртүү жана кошуу</h2>
+
+                <div class="example">
+                    <div class="example-title">Мисал:</div>
+                    <pre><code>let person = {
+    name: "Айбек",
+    age: 25
+};
+
+// Маанини өзгөртүү
+person.age = 26;
+
+// Жаңы касиет кошуу
+person.city = "Бишкек";
+person["email"] = "aibek@example.com";
+
+console.log(person);
+// { name: "Айбек", age: 26, city: "Бишкек", email: "aibek@example.com" }</code></pre>
+                </div>
+            </section>
+
+            <!-- Касиеттерди жок кылуу -->
+            <section>
+                <h2>🗑️ Касиеттерди жок кылуу</h2>
+
+                <div class="example">
+                    <div class="example-title">Мисал:</div>
+                    <pre><code>let person = {
+    name: "Айбек",
+    age: 25,
+    city: "Бишкек"
+};
+
+// delete оператору менен
+delete person.city;
+
+console.log(person);
+// { name: "Айбек", age: 25 }</code></pre>
+                </div>
+            </section>
+
+            <!-- Методдор -->
+            <section>
+                <h2>⚙️ Методдор (Функциялар)</h2>
+
+                <div class="definition">
+                    <strong>Метод</strong> - бул объекттин ичиндеги функция. Ал объекттин касиеттери менен иштейт.
+                </div>
+
+                <div class="example">
+                    <div class="example-title">Мисал:</div>
+                    <pre><code>let person = {
+    name: "Айбек",
+    age: 25,
+    
+    // Метод - объекттин ичиндеги функция
+    introduce: function() {
+        return "Менин атым " + this.name + ", мен " + this.age + " жаштамын";
+    },
+    
+    // ES6 синтаксиси (кыскартылган)
+    greet() {
+        return "Салам, мен " + this.name;
+    }
+};
+
+console.log(person.introduce());  // "Менин атым Айбек, мен 25 жаштамын"
+console.log(person.greet());      // "Салам, мен Айбек"</code></pre>
+                </div>
+
+                <div class="tip">
+                    <strong>💡 this деген эмне?</strong> <code>this</code> - бул учурдагы объектти билдирет. 
+                    Методдун ичинде <code>this</code> колдонулганда, ал ошол объекттин өзүн билдирет.
+                </div>
+            </section>
+
+            <!-- Объекттерди иштетүү -->
+            <section>
+                <h2>🔄 Объекттерди иштетүү</h2>
+
+                <h3>1. Object.keys() - Бардык ключтарды алуу</h3>
+                <div class="example">
+                    <div class="example-title">Мисал:</div>
+                    <pre><code>let person = {
+    name: "Айбек",
+    age: 25,
+    city: "Бишкек"
+};
+
+let keys = Object.keys(person);
+console.log(keys);  // ["name", "age", "city"]</code></pre>
+                </div>
+
+                <h3>2. Object.values() - Бардык маанилерди алуу</h3>
+                <div class="example">
+                    <div class="example-title">Мисал:</div>
+                    <pre><code>let person = {
+    name: "Айбек",
+    age: 25,
+    city: "Бишкек"
+};
+
+let values = Object.values(person);
+console.log(values);  // ["Айбек", 25, "Бишкек"]</code></pre>
+                </div>
+
+                <h3>3. Object.entries() - Ключ-маани жуптарын алуу</h3>
+                <div class="example">
+                    <div class="example-title">Мисал:</div>
+                    <pre><code>let person = {
+    name: "Айбек",
+    age: 25,
+    city: "Бишкек"
+};
+
+let entries = Object.entries(person);
+console.log(entries);
+// [["name", "Айбек"], ["age", 25], ["city", "Бишкек"]]</code></pre>
+                </div>
+
+                <h3>4. for...in цикл - Объекттин бардык касиеттерин айлануу</h3>
+                <div class="example">
+                    <div class="example-title">Мисал:</div>
+                    <pre><code>let person = {
+    name: "Айбек",
+    age: 25,
+    city: "Бишкек"
+};
+
+for (let key in person) {
+    console.log(key + ": " + person[key]);
+}
+// name: Айбек
+// age: 25
+// city: Бишкек</code></pre>
+                </div>
+
+                <h3>5. hasOwnProperty() - Касиет барбы текшерүү</h3>
+                <div class="example">
+                    <div class="example-title">Мисал:</div>
+                    <pre><code>let person = {
+    name: "Айбек",
+    age: 25
+};
+
+console.log(person.hasOwnProperty("name"));  // true
+console.log(person.hasOwnProperty("email")); // false
+
+// Же заманбап ыкма
+console.log("name" in person);  // true
+console.log("email" in person); // false</code></pre>
+                </div>
+            </section>
+
+            <!-- Көчүрүү жана бириктирүү -->
+            <section>
+                <h2>📋 Объекттерди көчүрүү жана бириктирүү</h2>
+
+                <h3>1. Object.assign() - Объекттерди бириктирүү</h3>
+                <div class="example">
+                    <div class="example-title">Мисал:</div>
+                    <pre><code>let person = { name: "Айбек", age: 25 };
+let address = { city: "Бишкек", street: "Чуй" };
+
+let fullInfo = Object.assign({}, person, address);
+console.log(fullInfo);
+// { name: "Айбек", age: 25, city: "Бишкек", street: "Чуй" }</code></pre>
+                </div>
+
+                <h3>2. Spread оператору (...) - Заманбап ыкма</h3>
+                <div class="example">
+                    <div class="example-title">Мисал:</div>
+                    <pre><code>let person = { name: "Айбек", age: 25 };
+let address = { city: "Бишкек", street: "Чуй" };
+
+let fullInfo = { ...person, ...address };
+console.log(fullInfo);
+// { name: "Айбек", age: 25, city: "Бишкек", street: "Чуй" }</code></pre>
+                </div>
+
+                <h3>3. Көчүрүү (Copy)</h3>
+                <div class="example">
+                    <div class="example-title">Мисал:</div>
+                    <pre><code>let person = { name: "Айбек", age: 25 };
+
+// Shallow copy (жергиликтүү көчүрүү)
+let personCopy = { ...person };
+
+// Object.assign() менен
+let personCopy2 = Object.assign({}, person);
+
+personCopy.name = "Нурбек";
+console.log(person.name);      // "Айбек" (өзгөрбөйт)
+console.log(personCopy.name);  // "Нурбек"</code></pre>
+                </div>
+            </section>
+
+            <!-- Вложен объекттер (Nested Objects) -->
+            <section>
+                <h2>📦 Вложен объекттер (Объекттердин ичиндеги объекттер)</h2>
+
+                <div class="example">
+                    <div class="example-title">Мисал:</div>
+                    <pre><code>let person = {
+    name: "Айбек",
+    age: 25,
+    address: {
+        city: "Бишкек",
+        street: "Чуй",
+        house: 123
+    },
+    hobbies: ["окуу", "жазуу", "ойноо"]
+};
+
+// Вложен касиеттерге жетүү
+console.log(person.address.city);        // "Бишкек"
+console.log(person.address["street"]);    // "Чуй"
+console.log(person.hobbies[0]);          // "окуу"</code></pre>
+                </div>
+            </section>
+
+            <!-- Практикалык мисал -->
+            <section>
+                <h2>💼 Практикалык мисал</h2>
+
+                <div class="example">
+                    <div class="example-title">Толук мисал - Киши объекти:</div>
+                    <pre><code>let student = {
+    firstName: "Айбек",
+    lastName: "Алиев",
+    age: 20,
+    courses: ["Математика", "Физика", "Программирование"],
+    address: {
+        city: "Бишкек",
+        country: "Кыргызстан"
+    },
+    
+    // Методдор
+    getFullName: function() {
+        return this.firstName + " " + this.lastName;
+    },
+    
+    addCourse: function(course) {
+        this.courses.push(course);
+    },
+    
+    getInfo: function() {
+        return this.getFullName() + " - " + this.age + " жашта, " + 
+               this.address.city + " шаарынан";
+    }
+};
+
+// Колдонуу
+console.log(student.getFullName());  // "Айбек Алиев"
+student.addCourse("Англис тили");
+console.log(student.courses);        // ["Математика", "Физика", "Программирование", "Англис тили"]
+console.log(student.getInfo());      // "Айбек Алиев - 20 жашта, Бишкек шаарынан"</code></pre>
+                </div>
+            </section>
+
+            <!-- Шпаргалка -->
+            <section class="cheat-sheet">
+                <h2>📝 Шпаргалка (Cheat Sheet)</h2>
+
+                <div class="cheat-item">
+                    <strong>Объект түзүү:</strong>
+                    <pre><code>let obj = { key: "value" };
+let obj = new Object();</code></pre>
+                </div>
+
+                <div class="cheat-item">
+                    <strong>Касиеттерге жетүү:</strong>
+                    <pre><code>obj.key
+obj["key"]</code></pre>
+                </div>
+
+                <div class="cheat-item">
+                    <strong>Касиет кошуу/өзгөртүү:</strong>
+                    <pre><code>obj.key = "value";
+obj["key"] = "value";</code></pre>
+                </div>
+
+                <div class="cheat-item">
+                    <strong>Касиетти жок кылуу:</strong>
+                    <pre><code>delete obj.key;</code></pre>
+                </div>
+
+                <div class="cheat-item">
+                    <strong>Метод түзүү:</strong>
+                    <pre><code>obj.method = function() { return this.key; };
+obj.method() { return this.key; }  // ES6</code></pre>
+                </div>
+
+                <div class="cheat-item">
+                    <strong>Бардык ключтар:</strong>
+                    <pre><code>Object.keys(obj)</code></pre>
+                </div>
+
+                <div class="cheat-item">
+                    <strong>Бардык маанилер:</strong>
+                    <pre><code>Object.values(obj)</code></pre>
+                </div>
+
+                <div class="cheat-item">
+                    <strong>Ключ-маани жуптары:</strong>
+                    <pre><code>Object.entries(obj)</code></pre>
+                </div>
+
+                <div class="cheat-item">
+                    <strong>Объекттерди бириктирүү:</strong>
+                    <pre><code>Object.assign({}, obj1, obj2)
+{ ...obj1, ...obj2 }  // ES6</code></pre>
+                </div>
+
+                <div class="cheat-item">
+                    <strong>Касиет барбы текшерүү:</strong>
+                    <pre><code>obj.hasOwnProperty("key")
+"key" in obj</code></pre>
+                </div>
+
+                <div class="cheat-item">
+                    <strong>Цикл менен айлануу:</strong>
+                    <pre><code>for (let key in obj) {
+    console.log(key, obj[key]);
+}</code></pre>
+                </div>
+
+                <div class="cheat-item">
+                    <strong>Көчүрүү:</strong>
+                    <pre><code>let copy = { ...obj };
+let copy = Object.assign({}, obj);</code></pre>
+                </div>
+            </section>
+
+            <!-- Негизги терминдер -->
+            <section>
+                <h2>📖 Негизги терминдер</h2>
+
+                <div class="definition">
+                    <strong>Касиет (Property)</strong> - объекттин ичиндеги маани. Ключ жана мааниден турат.
+                </div>
+
+                <div class="definition">
+                    <strong>Ключ (Key)</strong> - касиеттин аталышы (мисалы: "name", "age").
+                </div>
+
+                <div class="definition">
+                    <strong>Маани (Value)</strong> - касиеттин мааниси (мисалы: "Айбек", 25).
+                </div>
+
+                <div class="definition">
+                    <strong>Метод (Method)</strong> - объекттин ичиндеги функция.
+                </div>
+
+                <div class="definition">
+                    <strong>this</strong> - учурдагы объектти билдирген атайын сөз.
+                </div>
+
+                <div class="definition">
+                    <strong>Вложен объект (Nested Object)</strong> - объекттин ичиндеги башка объект.
+                </div>
+
+                <div class="definition">
+                    <strong>Object Literal</strong> - <code>{}</code> менен түзүлгөн объект.
+                </div>
+            </section>
+
+            <!-- Интерактивдүү мисал -->
+            <section class="interactive">
+                <h2>🎮 Интерактивдүү мисал</h2>
+                <p>Төмөнкү кнопкаларды басып, объекттердин иштерин көрүңүз:</p>
+                
+                <button onclick="showExample1()">Объект түзүү</button>
+                <button onclick="showExample2()">Касиеттерге жетүү</button>
+                <button onclick="showExample3()">Метод колдонуу</button>
+                <button onclick="showExample4()">Object.keys()</button>
+                <button onclick="showExample5()">Объекттерди бириктирүү</button>
+                
+                <div id="output" class="output" style="margin-top: 20px; min-height: 50px; display: none;">
+                    <strong>Натыйжа:</strong>
+                    <pre id="outputContent"></pre>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        // Интерактивдүү мисалдар
+        let person = {
+            name: "Айбек",
+            age: 25,
+            city: "Бишкек",
+            greet: function() {
+                return "Салам, мен " + this.name;
+            }
+        };
+
+        function showExample1() {
+            let output = document.getElementById('output');
+            let content = document.getElementById('outputContent');
+            output.style.display = 'block';
+            content.textContent = JSON.stringify(person, null, 2);
+        }
+
+        function showExample2() {
+            let output = document.getElementById('output');
+            let content = document.getElementById('outputContent');
+            output.style.display = 'block';
+            content.textContent = 'person.name = ' + person.name + '\n' +
+                                 'person["age"] = ' + person["age"] + '\n' +
+                                 'person.city = ' + person.city;
+        }
+
+        function showExample3() {
+            let output = document.getElementById('output');
+            let content = document.getElementById('outputContent');
+            output.style.display = 'block';
+            content.textContent = person.greet();
+        }
+
+        function showExample4() {
+            let output = document.getElementById('output');
+            let content = document.getElementById('outputContent');
+            output.style.display = 'block';
+            let keys = Object.keys(person);
+            content.textContent = 'Object.keys(person) = ' + JSON.stringify(keys);
+        }
+
+        function showExample5() {
+            let output = document.getElementById('output');
+            let content = document.getElementById('outputContent');
+            output.style.display = 'block';
+            let address = { street: "Чуй", house: 123 };
+            let merged = { ...person, ...address };
+            content.textContent = JSON.stringify(merged, null, 2);
+        }
+    </script>
+</body>
+</html>
